@@ -13,7 +13,78 @@ require("xeno").setup({
     gold = "#d9a340"
   },
   highlights = {
+    editor = {
+      Visual = {
+        bg = {
+          opacity = 0.12,
+          fg = "@foreground.400",
+          __xeno_opaque = true
+        }
+      },
+      CursorLine = {
+        bg = {
+          opacity = 0.04,
+          fg = "@foreground.600",
+          __xeno_opaque = true
+        }
+      },
+      MatchParen = {
+        fg = "@gold.300",
+        bold = true
+      },
+      CursorLineNr = {
+        fg = "@gold.300",
+        bold = true
+      }
+    },
     syntax = {
+      Repeat = {
+        fg = "@gold.300",
+        bold = true
+      },
+      ["@punctuation"] = {
+        link = "Punctuation"
+      },
+      ["@operator"] = {
+        link = "Operator"
+      },
+      ["@constructor"] = {
+        fg = "@foreground.400"
+      },
+      ["@constant.builtin"] = {
+        fg = "@gold.300",
+        bold = true
+      },
+      ["@constant"] = {
+        fg = "@foreground.400"
+      },
+      ["@boolean"] = {
+        link = "Boolean"
+      },
+      ["@number"] = {
+        link = "Number"
+      },
+      ["@string.escape"] = {
+        fg = "@foreground.300"
+      },
+      String = {
+        fg = "@foreground.500"
+      },
+      Keyword = {
+        fg = "@gold.300",
+        bold = true
+      },
+      Boolean = {
+        fg = "@foreground.500"
+      },
+      ["@variable.builtin"] = {
+        fg = "@foreground.200",
+        bold = true
+      },
+      ["@function.builtin"] = {
+        fg = "@foreground.100",
+        bold = true
+      },
       ["@keyword.import"] = {
         link = "Keyword"
       },
@@ -23,20 +94,8 @@ require("xeno").setup({
       ["@keyword.repeat"] = {
         link = "Repeat"
       },
-      Function = {
-        bold = true,
-        fg = "@foreground.100"
-      },
-      Keyword = {
-        bold = true,
-        fg = "@gold.300"
-      },
-      Variable = {
-        bold = true,
-        fg = "@foreground.100"
-      },
-      Property = {
-        fg = "@foreground.200"
+      ["@keyword.conditional"] = {
+        link = "Conditional"
       },
       ["@keyword.function"] = {
         link = "Keyword"
@@ -44,19 +103,41 @@ require("xeno").setup({
       ["@keyword.return"] = {
         link = "Keyword"
       },
-      Type = {
-        fg = "@foreground.400"
-      },
-      Conditional = {
-        bold = true,
-        fg = "@gold.300"
-      },
-      Repeat = {
-        bold = true,
-        fg = "@gold.300"
+      Punctuation = {
+        fg = "@foreground.700"
       },
       Operator = {
         fg = "@foreground.600"
+      },
+      Comment = {
+        fg = "@foreground.800",
+        italic = true
+      },
+      Function = {
+        fg = "@foreground.100",
+        bold = true
+      },
+      Type = {
+        fg = "@foreground.400"
+      },
+      ["@variable.parameter"] = {
+        fg = "@foreground.100"
+      },
+      Variable = {
+        fg = "@foreground.100",
+        bold = true
+      },
+      ["@punctuation.bracket"] = {
+        link = "Punctuation"
+      },
+      ["@string"] = {
+        link = "String"
+      },
+      Number = {
+        fg = "@foreground.500"
+      },
+      Property = {
+        fg = "@foreground.200"
       },
       ["@lsp.typemod.property.declaration"] = {
         link = "@property"
@@ -94,93 +175,12 @@ require("xeno").setup({
       ["@variable"] = {
         link = "Variable"
       },
-      Boolean = {
-        fg = "@foreground.500"
-      },
-      Punctuation = {
-        fg = "@foreground.700"
-      },
-      ["@punctuation.bracket"] = {
-        link = "Punctuation"
-      },
-      ["@punctuation"] = {
-        link = "Punctuation"
-      },
-      ["@operator"] = {
-        link = "Operator"
-      },
-      ["@constructor"] = {
-        fg = "@foreground.400"
-      },
-      ["@keyword.conditional"] = {
-        link = "Conditional"
-      },
-      ["@constant.builtin"] = {
-        bold = true,
-        fg = "@gold.300"
-      },
-      Comment = {
-        italic = true,
-        fg = "@foreground.800"
-      },
-      ["@constant"] = {
-        fg = "@foreground.400"
-      },
-      ["@boolean"] = {
-        link = "Boolean"
-      },
-      ["@number"] = {
-        link = "Number"
-      },
-      ["@string.escape"] = {
-        fg = "@foreground.300"
-      },
-      String = {
-        fg = "@foreground.500"
-      },
-      ["@string"] = {
-        link = "String"
-      },
-      ["@variable.parameter"] = {
-        fg = "@foreground.100"
-      },
-      Number = {
-        fg = "@foreground.500"
-      },
-      ["@variable.builtin"] = {
-        bold = true,
-        fg = "@foreground.200"
-      },
       ["@punctuation.delimiter"] = {
         link = "Punctuation"
       },
-      ["@function.builtin"] = {
-        bold = true,
-        fg = "@foreground.100"
-      }
-    },
-    editor = {
-      MatchParen = {
-        bold = true,
-        fg = "@gold.300"
-      },
-      CursorLineNr = {
-        bold = true,
-        fg = "@gold.300"
-      },
-      Visual = {
-        bg = {
-          __xeno_opaque = true,
-          fg = "@foreground.400",
-          opacity = 0.12
-        }
-      },
-      CursorLine = {
-        bg = {
-          __xeno_opaque = true,
-          fg = "@foreground.600",
-          opacity = 0.04
-        }
+      Conditional = {
+        fg = "@gold.300",
+        bold = true
       }
     }
   },

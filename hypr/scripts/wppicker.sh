@@ -1,12 +1,14 @@
 #!/bin/bash
 
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$HOME/bin:$PATH"
+
 # === CONFIG ===
 WALLPAPER_DIR="$HOME/Pictures/wallpapers"
-SYMLINK_PATH="$HOME/Documents/configuration/hypr/current_wallpaper"
+SYMLINK_PATH="$HOME/.config/hypr/current_wallpaper"
 
 cd "$WALLPAPER_DIR" || exit 1
 
-# === handle spaces name
+# === handle spaces name ===
 IFS=$'\n'
 
 # === ICON-PREVIEW SELECTION WITH ROFI, SORTED BY NEWEST ===
@@ -20,4 +22,3 @@ matugen image "$SELECTED_PATH" --source-color-index 0
 # === CREATE SYMLINK ===
 mkdir -p "$(dirname "$SYMLINK_PATH")"
 ln -sf "$SELECTED_PATH" "$SYMLINK_PATH"
-
