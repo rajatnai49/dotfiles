@@ -50,6 +50,33 @@ vim.keymap.set(
 vim.keymap.set("n", "<leader>vpp", "<cmd>e ~/.dotfiles/nvim/.config/nvim/lua/ruffy/packer.lua<CR>");
 vim.keymap.set("n", "<leader>mr", "<cmd>CellularAutomaton make_it_rain<CR>");
 
+vim.keymap.set("v", "<leader>s", function()
+    local char = vim.fn.getcharstr()
+
+    local pairs = {
+        ["("] = ")",
+        ["{"] = "}",
+        ["["] = "]",
+        ["<"] = ">",
+    }
+
+    local surround = pairs[char] or (char .. char)
+
+    local left = surround:sub(1,1)
+    local right = surround:sub(2, 2)
+
+    vim.api.nvim_feedkeys(
+        vim.api.nvim_replace_termcodes(
+            "c" .. left .. right .. "<Esc>P",
+            true,
+            false,
+            true
+        ),
+        "nx",
+        false
+    )
+end, {desc = "Surround selection"})
+
 -- vim.keymap.set("n", "<leader><leader>", function()
 --     vim.cmd("so")
 -- end)
